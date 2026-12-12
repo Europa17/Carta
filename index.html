@@ -1,195 +1,215 @@
-<!DOCTYPE html>
-<html lang="en" >
+<!doctype html>
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Love You by AlexDev</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5f1731">
+  <meta name="description" content="Una felicitación de cumpleaños mágica para tía Lupe, inspirada en Candy Candy.">
+  <title>Una carta mágica para tía Lupe</title>
+  <link rel="icon" href="./candy-character.webp" type="image/webp">
+  <link rel="preload" href="./candy-character.webp" as="image" type="image/webp">
+  <link rel="preload" href="./flame-ring.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="./style.css">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script defer src="./script.js"></script>
 </head>
-<body>
-<!-- partial:index.partial.html -->
-<div class="page">
-  <div class="header-container">
-    <div class="header" id="typed-header"></div>
+<body class="is-locked">
+  <div class="ambient-light" aria-hidden="true"></div>
+  <div class="floating-stars" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
-  <div class="content">
-    <p id="typed-text"></p>
-  </div>
-</div>
-<div class="reloj-amor" id="relojAmor"></div>
 
-<script>
-  const header = document.getElementById('typed-header');
-  const body = document.getElementById('typed-text');
-  const contenedor = document.getElementById('relojAmor');
+  <canvas id="fire-overlay" aria-hidden="true"></canvas>
 
-  const headerText = "Para Leti ❤️:";
-  const bodyText = `Cada vez que hablamos confirmo que hay algo en ti que no quiero dejar de descubrir, ¿Me dejarías ser ese aventurero al igual que Luffy, que no se rinde hasta encontrar su tesoro más valioso? .`;
+  <header class="intro" id="inicio">
+    <div class="intro__content">
+      <p class="eyebrow reveal-item">Una sorpresa hecha con cariño</p>
+      <h1 class="intro__title reveal-item">
+        Hay cartas que se leen…
+        <span>y otras que se sienten.</span>
+      </h1>
+      <p class="intro__lead reveal-item">Esta llegó envuelta en recuerdos, música y un poquito de magia.</p>
 
-  function typeWriter(el, text, i, speed, done) {
-    if (i < text.length) {
-      el.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
-      setTimeout(() => typeWriter(el, text, i + 1, speed, done), speed);
-    } else if (done) {
-      done();
-    }
-  }
+      <div class="envelope-stage" id="envelopeStage">
+        <img class="flame-halo" src="./flame-ring.webp" width="768" height="768" alt="" aria-hidden="true">
 
-  function calcularTiempoRestante() {
-  const fechaInicio = new Date("2024-06-10T00:00:00");
-  const ahora = new Date(); 
-  const diferencia = ahora - fechaInicio; 
+        <figure class="candy-hero" aria-label="Candy Candy acompaña esta felicitación">
+          <img src="./candy-character.webp" width="561" height="885" alt="Candy Candy con vestido a rayas rojas y una sombrilla">
+        </figure>
 
-  const totalSegundos = Math.floor(diferencia / 1000);
-    const dias = Math.floor(totalSegundos / (3600 * 24));
-    const horas = Math.floor((totalSegundos % (3600 * 24)) / 3600);
-    const minutos = Math.floor((totalSegundos % 3600) / 60);
-    const segundos = totalSegundos % 60;
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <div class="envelope__back"></div>
+          <div class="envelope__letter-preview">
+            <span>Para mi tía Lupe</span>
+            <small>con todo mi cariño</small>
+          </div>
+          <div class="envelope__left"></div>
+          <div class="envelope__right"></div>
+          <div class="envelope__bottom"></div>
+          <div class="envelope__flap"></div>
+        </div>
 
-    return `La busqueda terminara en...\n${dias} días ${horas} horas ${minutos} minutos ${segundos} segundos`;
-  }
+        <button class="seal-button" id="openLetter" type="button" aria-controls="carta" aria-expanded="false">
+          <span class="seal-button__heart" aria-hidden="true">♥</span>
+          <span class="seal-button__label">Abrir mi carta</span>
+        </button>
+      </div>
+    </div>
 
+    <button class="scroll-msg" id="scrollHint" type="button" aria-label="Abrir y continuar hacia la carta">
+      <span>Para mi tía Lupe</span>
+      <small>Descubre la sorpresa</small>
+      <span class="arrow-animated" aria-hidden="true">↓</span>
+    </button>
+  </header>
 
-  function escribirComoMaquina(texto, elemento, velocidad = 60, callback) {
-    let i = 0;
-    elemento.innerHTML = "";
-    const intervalo = setInterval(() => {
-      elemento.innerHTML += texto.charAt(i);
-      i++;
-      if (i >= texto.length) {
-        clearInterval(intervalo);
-        if (callback) callback();
-      }
-    }, velocidad);
-  }
+  <main class="page" id="contenido">
+    <section class="letter-section" id="carta" aria-labelledby="typed-header">
+      <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
 
-  function actualizarTiempo() {
-    contenedor.innerHTML = calcularTextoReloj();
-  }
+      <article class="letter-paper reveal-on-scroll">
+        <span class="paper-corner paper-corner--top" aria-hidden="true"></span>
+        <span class="paper-corner paper-corner--bottom" aria-hidden="true"></span>
 
-  function iniciarReloj() {
-    contenedor.style.opacity = 1;
-    const textoInicial = calcularTextoReloj();
-    escribirComoMaquina(textoInicial, contenedor, 60, () => {
-      setInterval(actualizarTiempo, 1000);
-    });
-  }
+        <div class="letter-illustration">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <img src="./candy-character.webp" width="561" height="885" alt="Candy Candy sonriente acompañando la carta de cumpleaños">
+          <p>“Los recuerdos bonitos<br>siempre vuelven a florecer.”</p>
+        </div>
 
-  document.body.addEventListener("click", () => {
-    if (header.innerHTML !== "") return;
+        <div class="letter-copy">
+          <p class="letter-kicker">Una carta especialmente para ti</p>
+          <div class="header-container">
+            <h2 class="header" id="typed-header" aria-live="polite"></h2>
+          </div>
+          <div class="content">
+            <p id="typed-text" aria-live="polite"></p>
+          </div>
+          <div class="reloj-amor" id="relojAmor" aria-live="polite"></div>
+          <p class="signature">
+            Con mucho cariño
+            <span>♥</span>
+          </p>
+        </div>
+      </article>
+    </section>
 
-    header.classList.add("typing");
+    <section class="wishes" aria-label="Deseos de cumpleaños">
+      <div class="wishes__heading reveal-on-scroll">
+        <p class="eyebrow">Para este nuevo capítulo</p>
+        <h2>Que nunca te falten razones para sonreír</h2>
+      </div>
+      <div class="wish-grid">
+        <article class="wish-card reveal-on-scroll">
+          <span aria-hidden="true">✦</span>
+          <h3>Alegría</h3>
+          <p>De esa que aparece en los detalles pequeños y se queda todo el día.</p>
+        </article>
+        <article class="wish-card reveal-on-scroll">
+          <span aria-hidden="true">♡</span>
+          <h3>Cariño</h3>
+          <p>Del que abraza incluso a la distancia y convierte momentos en recuerdos.</p>
+        </article>
+        <article class="wish-card reveal-on-scroll">
+          <span aria-hidden="true">❀</span>
+          <h3>Nuevos sueños</h3>
+          <p>Para que cada vuelta al sol traiga historias hermosas por descubrir.</p>
+        </article>
+      </div>
 
-    typeWriter(header, headerText, 0, 60, () => {
-      header.classList.remove("typing");
-      typeWriter(body, bodyText, 0, 40, () => {
-        iniciarReloj(); 
-      });
-    });
-  });
-</script>
+      <button class="replay-button reveal-on-scroll" id="replayButton" type="button">
+        <span aria-hidden="true">↻</span>
+        Volver a vivir la sorpresa
+      </button>
+    </section>
+  </main>
 
+  <aside class="music-player" id="musicPlayer" aria-label="Reproductor de música">
+    <button class="music-player__button" id="playToggle" type="button" aria-label="Reproducir música">
+      <span class="icon-play" aria-hidden="true"></span>
+    </button>
+    <div class="music-player__info">
+      <span class="music-player__eyebrow">Nuestra melodía</span>
+      <strong>Candy Candy · Opening latino</strong>
+      <div class="music-player__timeline">
+        <time id="currentTime">0:00</time>
+        <input id="seekRange" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posición de la canción">
+        <time id="durationTime">0:00</time>
+      </div>
+    </div>
+    <button class="music-player__mute" id="muteToggle" type="button" aria-label="Silenciar música">
+      <span aria-hidden="true">♪</span>
+    </button>
+    <input class="music-player__volume" id="volumeRange" type="range" min="0" max="1" value="0.55" step="0.05" aria-label="Volumen">
+  </aside>
 
+  <audio id="bgMusic" preload="metadata" loop playsinline>
+    <source src="./candy-candy-opening.mp4" type="audio/mp4">
+  </audio>
 
+  <noscript>
+    <div class="noscript-message">Activa JavaScript para descubrir la carta animada y escuchar la música.</div>
+  </noscript>
 
-<canvas id="fire-overlay"></canvas>
-<div class="scroll-msg">
-    <div> ¿Y si lo mío no es insistencia es solo mi forma de buscarte como si fueras el One Piece? 🏴‍☠️</div>
-    <div>Desliza </div>
-    <div class="arrow-animated">&darr;</div>
-</div>
-
-
-
-<script type="x-shader/x-fragment" id="vertShader">
+  <script type="x-shader/x-vertex" id="vertShader">
     precision mediump float;
-
     varying vec2 vUv;
     attribute vec2 a_position;
-
     void main() {
-        vUv = a_position;
-        gl_Position = vec4(a_position, 0.0, 1.0);
+      vUv = a_position;
+      gl_Position = vec4(a_position, 0.0, 1.0);
     }
-</script>
+  </script>
 
-
-<script type="x-shader/x-fragment" id="fragShader">
+  <script type="x-shader/x-fragment" id="fragShader">
     precision mediump float;
-
     varying vec2 vUv;
     uniform vec2 u_resolution;
     uniform float u_progress;
     uniform float u_time;
 
     float rand(vec2 n) {
-        return fract(cos(dot(n, vec2(12.9898, 4.1414))) * 43758.5453);
+      return fract(cos(dot(n, vec2(12.9898, 4.1414))) * 43758.5453);
     }
     float noise(vec2 n) {
-        const vec2 d = vec2(0., 1.);
-        vec2 b = floor(n), f = smoothstep(vec2(0.0), vec2(1.0), fract(n));
-        return mix(mix(rand(b), rand(b + d.yx), f.x), mix(rand(b + d.xy), rand(b + d.yy), f.x), f.y);
+      const vec2 d = vec2(0.0, 1.0);
+      vec2 b = floor(n);
+      vec2 f = smoothstep(vec2(0.0), vec2(1.0), fract(n));
+      return mix(mix(rand(b), rand(b + d.yx), f.x), mix(rand(b + d.xy), rand(b + d.yy), f.x), f.y);
     }
     float fbm(vec2 n) {
-        float total = 0.0, amplitude = .4;
-        for (int i = 0; i < 4; i++) {
-            total += noise(n) * amplitude;
-            n += n;
-            amplitude *= 0.6;
-        }
-        return total;
+      float total = 0.0;
+      float amplitude = 0.42;
+      for (int i = 0; i < 3; i++) {
+        total += noise(n) * amplitude;
+        n += n;
+        amplitude *= 0.58;
+      }
+      return total;
     }
 
     void main() {
-        vec2 uv = vUv;
-        uv.x *= min(1., u_resolution.x / u_resolution.y);
-        uv.y *= min(1., u_resolution.y / u_resolution.x);
+      vec2 uv = vUv;
+      uv.x *= min(1.0, u_resolution.x / u_resolution.y);
+      uv.y *= min(1.0, u_resolution.y / u_resolution.x);
 
-        float t = u_progress;
-        vec3 color = vec3(1., 1., .95);
+      float t = u_progress;
+      vec3 color = vec3(1.0, 0.985, 0.94);
+      float mainNoise = 1.0 - fbm(0.78 * uv + 10.0 - vec2(0.28, 0.88 * t));
+      float paperDarkness = smoothstep(mainNoise - 0.1, mainNoise, t);
+      color -= vec3(0.94, 0.88, 0.78) * paperDarkness;
 
-        float main_noise = 1. - fbm(.75 * uv + 10. - vec2(.3, .9 * t));
+      vec3 fireColor = fbm(6.0 * uv - vec2(0.0, 0.004 * u_time)) * vec3(6.2, 1.35, 0.02);
+      float showFire = smoothstep(0.4, 0.9, fbm(9.0 * uv + 2.0 - vec2(0.0, 0.004 * u_time)));
+      showFire += smoothstep(0.7, 0.82, fbm(0.5 * uv + 5.0 - vec2(0.0, 0.001 * u_time)));
 
-        float paper_darkness = smoothstep(main_noise - .1, main_noise, t);
-        color -= vec3(.99, .95, .99) * paper_darkness;
+      float border = 0.024 * showFire;
+      float edge = smoothstep(mainNoise - border, mainNoise - 0.5 * border, t);
+      edge *= 1.0 - smoothstep(mainNoise - 0.5 * border, mainNoise, t);
+      color += fireColor * edge;
 
-        vec3 fire_color = fbm(6. * uv - vec2(0., .005 * u_time)) * vec3(6., 1.4, .0);
-        float show_fire = smoothstep(.4, .9, fbm(10. * uv + 2. - vec2(0., .005 * u_time)));
-        show_fire += smoothstep(.7, .8, fbm(.5 * uv + 5. - vec2(0., .001 * u_time)));
-
-        float fire_border = .02 * show_fire;
-        float fire_edge = smoothstep(main_noise - fire_border, main_noise - .5 * fire_border, t);
-        fire_edge *= (1. - smoothstep(main_noise - .5 * fire_border, main_noise, t));
-        color += fire_color * fire_edge;
-
-        float opacity = 1. - smoothstep(main_noise - .0005, main_noise, t);
-
-        gl_FragColor = vec4(color, opacity);
+      float opacity = 1.0 - smoothstep(mainNoise - 0.0005, mainNoise, t);
+      gl_FragColor = vec4(color, opacity);
     }
-
-</script>
-<!-- partial -->
-  <script src='https://unpkg.com/gsap@3/dist/gsap.min.js'></script>
-<script src='https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js'></script><script  src="./script.js"></script>
-
+  </script>
 </body>
-
- <!-- 
-
-Contáctame:
-
-    * Invitame un café
- https://buymeacoffee.com/alexx.dev
-
-    * Portafolio Web
- https://alexxdev.vercel.app
-
-    * Sigueme en tiktok
- https://www.tiktok.com/@alexx.dev?is_from_webapp=1&sender_device=pc 
- 
-    *Canal de WhatsApp
- https://whatsapp.com/channel/0029VazQEXq90x2vIdNkrH1p
-
--->
- 
 </html>
